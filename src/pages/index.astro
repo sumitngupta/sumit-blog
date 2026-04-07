@@ -1,8 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <!doctype html>
@@ -13,13 +19,62 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<p>
-				Software engineer. Writing about AI agents, home infrastructure, and the systems that connect them.
-			</p>
-			<p>
-				Head over to the <a href="/blog">blog</a> for posts, or read more <a href="/about">about me</a>.
-			</p>
+			<ul>
+				{posts.map((post) => (
+					<li>
+						<a href={`/blog/${post.id}/`}>
+							<span class="title">{post.data.title}</span>
+							<span class="date"><FormattedDate date={post.data.pubDate} /></span>
+						</a>
+						{post.data.description && (
+							<p class="description">{post.data.description}</p>
+						)}
+					</li>
+				))}
+			</ul>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		margin-bottom: 1.5em;
+	}
+	li a {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1em;
+		text-decoration: none;
+	}
+	li a:hover .title {
+		color: var(--accent);
+	}
+	.title {
+		color: var(--text-heading);
+		font-weight: 600;
+		font-size: 1.1em;
+	}
+	.date {
+		color: var(--text-muted);
+		font-size: 0.85em;
+		white-space: nowrap;
+	}
+	.description {
+		color: var(--text-muted);
+		font-size: 0.9em;
+		margin: 0.25em 0 0 0;
+	}
+	@media (max-width: 720px) {
+		li a {
+			flex-direction: column;
+			gap: 0.25em;
+		}
+	}
+</style>

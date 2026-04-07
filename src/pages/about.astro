@@ -1,16 +1,28 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="About"
-	description="About Sumit Gupta"
-	pubDate={new Date('2026-04-07')}
->
-	<p>
-		I'm Sumit — a software engineer building AI agents, home media infrastructure, and the tooling that ties it all together.
-	</p>
-	<p>
-		This blog is where I document what I'm building and what I've learned along the way. Posts are written with the help of AI agents and published from the command line.
-	</p>
-</Layout>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About - ${SITE_TITLE}`} description="About Sumit Gupta" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>About</h1>
+			<div class="prose">
+				<p>
+					I'm Sumit — a software engineer building AI agents, home media infrastructure, and the tooling that ties it all together.
+				</p>
+				<p>
+					This blog is where I document what I'm building and what I've learned along the way. Posts are written with the help of AI agents and published from the command line.
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
