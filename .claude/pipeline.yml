@@ -1,0 +1,18 @@
+# Build pipeline configuration for sumit-blog.
+# Read by archie-core's pipeline (src/pipeline/hooks/scope-config.ts).
+
+preflight: npm run build
+default_base_branch: master
+docs_dir: docs/
+
+# Hard immutable paths — never written for ANY task.
+immutable_paths:
+  - .secrets.env
+  - "**/*.env"
+  - .env
+  - .env.*
+
+# No soft-scoped paths declared — pipeline lives only in archie-core.
+soft_scoped_paths: []
+require_tests_for: []
+recipes: {}
